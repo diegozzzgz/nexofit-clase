@@ -330,6 +330,9 @@ details.serie.plegada .previsto { margin-top: 10px; }
 @media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; transition: none !important; } }
 .tile .t, .tile .m { hyphens: auto; -webkit-hyphens: auto; overflow-wrap: anywhere; }
 .inp-u input[type="text"] { border: 0; border-radius: 10px; background: transparent; min-height: 0; padding: 10px 4px 10px 12px; font-size: 18px; font-weight: 600; box-shadow: none; }
+
+/* Estimación junto al título, legible también en móvil. */
+.duracion-sesion { display:inline-block; vertical-align:middle; white-space:nowrap; font-size:13px; font-weight:600; line-height:1.6; padding:2px 8px; border-radius:8px; color:#4b3ac7; background:#eeecff; }
 </style>
 </head>
 <body>
@@ -1064,6 +1067,52 @@ const modTxt = series => { const m = etiquetaModalidad(series); return m ? `— 
 function opcionesEjercicios(excluir) { return ejerciciosDisponibles().filter(e => e.id !== excluir).map(e => `<option value="${e.id}">${esc(e.nombre)}</option>`).join(''); }
 const resumenPrescrito = vid => { const eps = ejPrescritosDe(vid); const ns = eps.reduce((t, e) => t + seriesPrescritasDe(e.id).length, 0); return `${plural(eps.length, 'ejercicio', 'ejercicios')} · ${plural(ns, 'serie', 'series')}`; };
 
+/* Duración orientativa derivada de la versión: no modifica el EC ni los resultados. */
+function duracionEstimadaVersion(vid) {
+  const v = porId('versiones', vid);
+  if (!v || (!esEntrenador() && !accesibleParaDeportista(v.autorOrigen, DEP))) return null;
+  const eps = ejPrescritosDe(vid);
+  if (!eps.length) return null;
+  const valor = x => {
+    const t = String(x ?? '').trim().replace(',', '.');
+    if (!/^\d+(?:\.\d+)?(?:\s*[–−-]\s*\d+(?:\.\d+)?)?$/.test(t)) return null;
+    return Math.max(...t.split(/[–−-]/).map(Number));
+  };
+  const segundos = (x, defecto) => {
+    if (x == null || String(x).trim() === '') return defecto;
+    const t = String(x).trim().toLowerCase();
+    const n = valor(t.replace(/\s*(?:min(?:utos?)?|s(?:eg(?:undos?)?)?)$/, ''));
+    return n === null ? defecto : n * (/min/.test(t) ? 60 : 1);
+  };
+  let total = 600 + Math.max(0, eps.length - 1) * 120; // Preparación y cambios de ejercicio.
+  for (const ep of eps) {
+    if (!esEntrenador() && !accesibleParaDeportista(ep.autorOrigen, DEP)) return null;
+    const ss = seriesPrescritasDe(ep.id), tipo = ejercicio(ep.ejercicio).tipoRegistro;
+    if (!ss.length || tipo === 'distancia') return null; // Sin ritmo no se puede estimar distancia.
+    for (const [i, sp] of ss.entries()) {
+      if (!esEntrenador() && !accesibleParaDeportista(sp.autorOrigen, DEP)) return null;
+      const lados = sp.modalidad === 'unilateral' ? ['D', 'I'] : [''];
+      for (const lado of lados) {
+        total += tipo === 'duracion' ? segundos(sp['duracion' + lado], 45)
+          : (valor(sp['reps' + lado]) ?? 10) * 4;
+      }
+      if (i < ss.length - 1) total += segundos(sp.descanso, 90);
+    }
+  }
+  return Math.max(5, Math.ceil(total / 300) * 5);
+}
+function etiquetaDuracion(vid) {
+  const n = duracionEstimadaVersion(vid);
+  return n === null ? '' : `<span class="duracion-sesion" title="Duración estimada: incluye 10 min de preparación, series, descansos y cambios de ejercicio. Puede variar según tu ritmo.">≈ ${n} min</span>`;
+}
+function tituloSesionConDuracion(sid) {
+  const v = ultimaPublicada(sid) || borradorDe(sid);
+  return esc(nombreSesion(sid)) + (v ? ' ' + etiquetaDuracion(v.id) : '');
+}
+function tituloEntrenoConDuracion(e) {
+  return esc(tituloEntreno(e)) + (e.version ? ' ' + etiquetaDuracion(e.version) : '');
+}
+
 /* ---------- marco: cabecera compacta y navegación ---------- */
 function marco(contenido, ruta, sinNav) {
   const tabs = esEntrenador()
@@ -1123,7 +1172,7 @@ function pendientesPublicar(dep) {
     .sort((a, b) => (a.fechaPrevista || '9').localeCompare(b.fechaPrevista || '9'));
 }
 const origenSesion = s => { const pr = programacionDeSesion(s); return pr ? `Programación «${esc(pr.nombre)}»` : 'Sesión suelta'; };
-const filaPendiente = s => fila('#/c/sesion/' + s.id, `<div class="tit">${esc(nombreSesion(s.id))}</div><div class="meta">${chip('borrador')} ${origenSesion(s)}</div>`, badgeDia(s.fechaPrevista));
+const filaPendiente = s => fila('#/c/sesion/' + s.id, `<div class="tit">${tituloSesionConDuracion(s.id)}</div><div class="meta">${chip('borrador')} ${origenSesion(s)}</div>`, badgeDia(s.fechaPrevista));
 const AYUDA_PEND = 'Sesiones de Álex con un borrador tuyo y ninguna versión publicada: Álex todavía no las ve. No incluye las programaciones archivadas.';
 function vInicioEnt() {
   const vinc = tieneAcceso(ENT, DEP); const pend = S.invitaciones.filter(i => i.estado === 'pendiente');
@@ -1134,11 +1183,11 @@ function vInicioEnt() {
   let h = `<h1>Hola, Laura</h1><p class="sub">Resumen de tus deportistas</p>
     <div class="tiles">${tile(vinc ? 1 : 0, 'Deportistas vinculados', '#/c/deportistas')}${tile(enCurso ? 1 : 0, 'Entrenando ahora', enCurso ? '#/c/intento/' + enCurso.id : '#/c/deportistas')}${tile(sinPublicar.length, 'Sesiones pendientes de publicar', vinc ? '#/c/pendientes' : '#/c/deportistas')}</div>`;
   if (!vinc) h += `<section class="card hero"><span class="etq-sup">Primer paso</span><h2>${pend.length ? 'Invitación pendiente' : 'Invita a un deportista'}</h2><p class="sub">${pend.length ? 'Hay una invitación esperando respuesta.' : 'Sin vinculación activa no puedes asignar ni consultar su seguimiento.'}</p><div class="acciones">${enlace(pend.length ? 'Ver invitaciones' : 'Ir a Deportistas', '#/c/deportistas', 'pri')}</div></section>`;
-  if (enCurso) h += `<section class="card hero"><span class="etq-sup">Entrenando ahora</span><h2>Álex · ${esc(tituloEntreno(enCurso))}</h2><p class="sub">Desde las ${FMT_H.format(new Date(enCurso.inicio))} · ${plural(seriesRegistradas(enCurso.id), 'serie registrada', 'series registradas')}</p><div class="acciones">${enlace('Ver el registro', '#/c/intento/' + enCurso.id, 'ton')}</div></section>`;
+  if (enCurso) h += `<section class="card hero"><span class="etq-sup">Entrenando ahora</span><h2>Álex · ${tituloEntrenoConDuracion(enCurso)}</h2><p class="sub">Desde las ${FMT_H.format(new Date(enCurso.inicio))} · ${plural(seriesRegistradas(enCurso.id), 'serie registrada', 'series registradas')}</p><div class="acciones">${enlace('Ver el registro', '#/c/intento/' + enCurso.id, 'ton')}</div></section>`;
   h += `<div class="cols"><div>`;
   if (vinc) h += sec('Sesiones pendientes de publicar') + `<p class="sub" style="margin:-4px 0 8px">${AYUDA_PEND}</p>` + (sinPublicar.length ? `<div class="card plano">${sinPublicar.slice(0, 5).map(filaPendiente).join('')}</div>${sinPublicar.length > 5 ? `<div class="acciones">${enlace(`Ver las ${sinPublicar.length} sesiones pendientes`, '#/c/pendientes', 'ton')}</div>` : ''}` : `<p class="vacio">Todo publicado.</p>`);
   h += `</div><div>`;
-  if (ultimos.length) h += sec('Últimos entrenamientos de Álex') + `<div class="card plano">${ultimos.map(e => fila('#/c/intento/' + e.id, `<div class="tit">${esc(tituloEntreno(e))}</div><div class="meta">${chip(e.estado)} ${fechasEntreno(e)}</div>`)).join('')}</div>`;
+  if (ultimos.length) h += sec('Últimos entrenamientos de Álex') + `<div class="card plano">${ultimos.map(e => fila('#/c/intento/' + e.id, `<div class="tit">${tituloEntrenoConDuracion(e)}</div><div class="meta">${chip(e.estado)} ${fechasEntreno(e)}</div>`)).join('')}</div>`;
   h += sec('Biblioteca') + `<div class="card plano">${fila('#/c/biblioteca', `<div class="tit">${plural(S.plantillas.length, 'plantilla', 'plantillas')}</div><div class="meta">Programaciones y sesiones modelo</div>`)}</div></div></div>`;
   return h;
 }
@@ -1150,7 +1199,7 @@ function vPendientes() {
   const pend = pendientesPublicar(DEP); const grupos = new Map();
   for (const s of pend) { const pr = programacionDeSesion(s); const k = pr ? pr.id : ''; if (!grupos.has(k)) grupos.set(k, { pr, ss: [] }); grupos.get(k).ss.push(s); }
   const orden = [...grupos.values()].sort((a, b) => !a.pr - !b.pr);
-  const filaSesion = s => fila('#/c/sesion/' + s.id, `<div class="tit">${esc(nombreSesion(s.id))}</div><div class="meta">${chip('borrador')}</div>`, badgeDia(s.fechaPrevista));
+  const filaSesion = s => fila('#/c/sesion/' + s.id, `<div class="tit">${tituloSesionConDuracion(s.id)}</div><div class="meta">${chip('borrador')}</div>`, badgeDia(s.fechaPrevista));
   return `${volver}<h1>Pendientes de publicar</h1><p class="sub">${AYUDA_PEND}</p>
     ${pend.length ? orden.map(g => sec(g.pr ? `Programación «${esc(g.pr.nombre)}»` : 'Sesiones sueltas', g.pr ? chip(g.pr.estado) : '') + `<div class="card plano">${g.ss.map(filaSesion).join('')}</div>`).join('') : `<p class="vacio">No hay sesiones pendientes de publicar.</p>`}`;
 }
@@ -1187,10 +1236,10 @@ function vDeportista(dep, pest = 'planificacion') {
     const sueltas = S.sesiones.filter(s => s.destinatario === dep && !s.microciclo);
     c = sec('Programaciones') + (progs.length ? `<div class="card plano">${progs.map(p => fila('#/c/programacion/' + p.id, `<div class="tit">${esc(p.nombre)}</div><div class="meta">${fmtFecha(p.inicio)} – ${fmtFecha(p.fin)} ${chip(p.estado)}</div>`, `<span class="ej-num">${ico('plan')}</span>`)).join('')}</div>` : `<p class="vacio">Ninguna todavía.</p>`)
       + `<div class="acciones">${enlace(`${ico('biblioteca')}Asignar desde la biblioteca`, '#/c/biblioteca', 'ton')}</div>`
-      + (sueltas.length ? sec('Sesiones sueltas') + `<div class="card plano">${sueltas.map(s => fila('#/c/sesion/' + s.id, `<div class="tit">${esc(nombreSesion(s.id))}</div><div class="meta">${chipsSesionEnt(s.id)}</div>`, badgeDia(s.fechaPrevista))).join('')}</div>` : '');
+      + (sueltas.length ? sec('Sesiones sueltas') + `<div class="card plano">${sueltas.map(s => fila('#/c/sesion/' + s.id, `<div class="tit">${tituloSesionConDuracion(s.id)}</div><div class="meta">${chipsSesionEnt(s.id)}</div>`, badgeDia(s.fechaPrevista))).join('')}</div>` : '');
   } else if (pest === 'entrenamientos') {
     const ents = S.entrenamientos.filter(e => e.deportista === dep).sort((a, b) => b.inicio.localeCompare(a.inicio));
-    c = ents.length ? `<div class="card plano">${ents.map(e => fila('#/c/intento/' + e.id, `<div class="tit">${esc(tituloEntreno(e))}</div><div class="meta">${chip(e.estado)} ${fechasEntreno(e)} · ${plural(seriesRegistradas(e.id), 'serie', 'series')}</div>`)).join('')}</div>` : `<p class="vacio">Sin entrenamientos.</p>`;
+    c = ents.length ? `<div class="card plano">${ents.map(e => fila('#/c/intento/' + e.id, `<div class="tit">${tituloEntrenoConDuracion(e)}</div><div class="meta">${chip(e.estado)} ${fechasEntreno(e)} · ${plural(seriesRegistradas(e.id), 'serie', 'series')}</div>`)).join('')}</div>` : `<p class="vacio">Sin entrenamientos.</p>`;
   } else if (pest === 'seguimiento') c = vSeguimientoBloques(dep, false);
   else c = vCambios(dep);
   return `<div class="hero-cab"><span class="logo" aria-hidden="true">Á</span><div class="cuerpo"><h1>Álex Romero</h1><p class="sub">Deportista · intermedio</p></div></div>
@@ -1203,7 +1252,7 @@ function vBiblioteca() {
     if (p.programacion) { const pr = porId('programaciones', p.programacion);
       const nm = mesosDe(pr.id).reduce((n, m) => n + microsDe(m.id).length, 0);
       return fila('#/c/plantilla/' + p.id, `<div class="tit">${esc(pr.nombre)}</div><div class="meta">Programación modelo · ${plural(nm, 'microciclo', 'microciclos')} · ${plural(sesionesDeProgramacion(pr.id).length, 'sesión', 'sesiones')}</div>`, `<span class="ej-num">${ico('plan')}</span>`); }
-    return fila('#/c/plantilla/' + p.id, `<div class="tit">${esc(nombreSesion(p.sesion))}</div><div class="meta">Sesión modelo suelta · ${resumenPrescrito(borradorDe(p.sesion).id)}</div>`, `<span class="ej-num">${ico('pesa')}</span>`);
+    return fila('#/c/plantilla/' + p.id, `<div class="tit">${tituloSesionConDuracion(p.sesion)}</div><div class="meta">Sesión modelo suelta · ${resumenPrescrito(borradorDe(p.sesion).id)}</div>`, `<span class="ej-num">${ico('pesa')}</span>`);
   });
   return `<h1>Biblioteca</h1><p class="sub">Tus plantillas privadas</p><div class="card plano">${items.join('')}</div>
     ${masInfo('Cómo funcionan las plantillas', '<p>No tienen destinatario ni se ejecutan. Asignar una crea una copia independiente para el deportista. Crear o editar plantillas no está incluido en la demo.</p>')}`;
@@ -1243,7 +1292,7 @@ function vProgramacion(id) {
     : btn('Recuperar del archivo', 'prog-estado', `data-id="${pr.id}" data-e="en preparación"`, 'pri');
   const est = mesosDe(pr.id).map(me => microsDe(me.id).map(mi => `<div class="micro-cab"><h3>Microciclo ${mi.numero} · ${esc(mi.tipo)}</h3><span class="sub">${fmtFecha(mi.inicio)} – ${fmtFecha(mi.fin)}</span></div>
     <div class="card plano">${sesionesDeMicro(mi.id).map(s => `<div class="fila" style="align-items:flex-start">${badgeDia(s.fechaPrevista, intentosDe(s.id).some(e => e.estado === 'finalizada'))}<div class="cuerpo">
-      <a class="tit" href="#/c/sesion/${s.id}">${esc(nombreSesion(s.id))}</a><div class="meta">${chipsSesionEnt(s.id)}</div>
+      <a class="tit" href="#/c/sesion/${s.id}">${tituloSesionConDuracion(s.id)}</a><div class="meta">${chipsSesionEnt(s.id)}</div>
       <div class="fecha-txt"><span>Fecha prevista: <b>${s.fechaPrevista ? fmtFecha(s.fechaPrevista) : 'sin fecha'}</b></span>${editable && !ui.abiertos.has('fecha-' + s.id) ? btn(`${ico('lapiz')}Cambiar fecha`, 'abrir', `data-k="fecha-${s.id}"`, 'ghost') : ''}</div>
       ${editable && ui.abiertos.has('fecha-' + s.id) ? `<div class="fecha-edit"><label><span>Nueva fecha (${fmtFecha(mi.inicio)} – ${fmtFecha(mi.fin)})</span><input type="date" value="${s.fechaPrevista || ''}" min="${mi.inicio}" max="${mi.fin}" data-fecha="${s.id}"></label>${btn('Cerrar', 'cerrar', `data-k="fecha-${s.id}"`, 'ghost')}</div>` : ''}
       <div class="acciones" style="margin-top:6px">${enlace(editable && borradorDe(s.id) ? `${ico('lapiz')}Editar borrador` : borradorDe(s.id) ? 'Ver borrador' : 'Ver sesión', '#/c/sesion/' + s.id, 'ton')}</div></div></div>`).join('')}</div>`).join('')).join('');
@@ -1315,7 +1364,7 @@ function vSesionEditor(id) {
   else cuerpo = `${bloqueo}<section class="card">${chip('publicada', `Versión ${p.numero} publicada`)}${p.indicaciones ? `<p class="sub" style="margin-top:8px">${esc(p.indicaciones)}</p>` : ''}
     ${ed ? `<div class="acciones">${btn(`${ico('lapiz')}Crear nueva versión`, 'nueva-version', `data-id="${id}"`, 'pri')}</div>` : ''}${masInfo('Versiones publicadas', '<p>Una versión publicada no se modifica. La nueva empieza como borrador y los intentos ya iniciados conservan la suya.</p>')}</section>${listaPrescripcion(p.id)}`;
   const subt = plantilla ? `Plantilla · ${pr ? `programación modelo «${esc(pr.nombre)}»` : 'sesión modelo suelta'}` : `Para Álex · ${fmtFecha(s.fechaPrevista)}${pr ? '' : ' · sesión suelta'}`;
-  return `<div class="estrecho">${volver}<h1>${esc(nombreSesion(id))}</h1><p class="sub">${subt}</p>${cuerpo}${sec('Versiones')}<div class="card plano">${versiones}</div></div>`;
+  return `<div class="estrecho">${volver}<h1>${tituloSesionConDuracion(id)}</h1><p class="sub">${subt}</p>${cuerpo}${sec('Versiones')}<div class="card plano">${versiones}</div></div>`;
 }
 
 /* ---------- deportista: inicio ---------- */
@@ -1329,10 +1378,10 @@ function vInicioDep() {
   const prox = proximas(DEP); const sig = prox[0];
   let hero;
   if (ec) { const v = ec.version ? porId('versiones', ec.version) : null; const tot = v ? ejPrescritosDe(v.id).reduce((t, e) => t + seriesPrescritasDe(e.id).length, 0) : 0; const hechas = seriesRegistradas(ec.id);
-    hero = `<section class="card hero"><span class="etq-sup">En curso</span><h2 style="font-size:21px;margin-top:4px">${esc(tituloEntreno(ec))}</h2><p class="sub">Desde las ${FMT_H.format(new Date(ec.inicio))} · ${plural(hechas, 'serie registrada', 'series registradas')}${tot ? ` de ${tot} previstas` : ''}</p>
+    hero = `<section class="card hero"><span class="etq-sup">En curso</span><h2 style="font-size:21px;margin-top:4px">${tituloEntrenoConDuracion(ec)}</h2><p class="sub">Desde las ${FMT_H.format(new Date(ec.inicio))} · ${plural(hechas, 'serie registrada', 'series registradas')}${tot ? ` de ${tot} previstas` : ''}</p>
       <div class="acciones col">${enlace(`${ico('play')}Continuar`, '#/d/entreno/' + ec.id, 'pri grande')}</div></section>`; }
   else if (sig) { const v = ultimaPublicada(sig.id); const ei = estadoInicio(sig.id, DEP);
-    hero = `<section class="card hero"><span class="etq-sup">Próximo entrenamiento</span><div class="hero-cab" style="margin-top:8px">${badgeDia(sig.fechaPrevista)}<div class="cuerpo"><h2 style="font-size:21px">${esc(v.nombre)}</h2><p class="sub">${resumenPrescrito(v.id)}${ei.reintento ? ' · intento anterior cancelado' : ''}</p></div></div>
+    hero = `<section class="card hero"><span class="etq-sup">Próximo entrenamiento</span><div class="hero-cab" style="margin-top:8px">${badgeDia(sig.fechaPrevista)}<div class="cuerpo"><h2 style="font-size:21px">${esc(v.nombre)} ${etiquetaDuracion(v.id)}</h2><p class="sub">${resumenPrescrito(v.id)}${ei.reintento ? ' · intento anterior cancelado' : ''}</p></div></div>
       <div class="acciones col">${ei.puede ? btn(`${ico('play')}Empezar`, 'iniciar', `data-id="${sig.id}"`, 'pri grande') : nota(esc(sinCodigos(ei.motivo)), 'ambar')}${enlace('Ver lo previsto', '#/d/sesion/' + sig.id, 'ghost')}</div></section>`; }
   else hero = `<section class="card hero"><span class="etq-sup">Sin sesiones pendientes</span><h2 style="margin-top:4px">No tienes sesiones publicadas por hacer</h2><p class="sub">Puedes entrenar por tu cuenta.</p></section>`;
   const peso = S.pesos.filter(p => p.deportista === DEP).sort((a, b) => b.fechaHora.localeCompare(a.fechaHora))[0];
@@ -1342,7 +1391,7 @@ function vInicioDep() {
     ${inv ? `<section class="card" style="border-color:#D9A55A;background:var(--warn-soft)"><div class="hero-cab">${ico('entrenador')}<div class="cuerpo"><strong>Laura Martín te ha invitado</strong><p class="sub">Responde para empezar a trabajar juntos.</p></div></div><div class="acciones">${enlace('Ver invitación', '#/d/entrenador', 'pri')}</div></section>` : ''}
     ${hero}
     ${ec ? '' : `<div class="acciones">${btn(`${ico('mas')}Entrenamiento libre`, 'libre', '', 'ton ancho')}</div>`}
-    ${prox.length > 1 ? sec('Después') + `<div class="card plano">${prox.slice(1, 4).map(s => fila('#/d/sesion/' + s.id, `<div class="tit">${esc(nombreSesion(s.id))}</div><div class="meta">${chip(estadoSesionDep(s.id))}</div>`, badgeDia(s.fechaPrevista))).join('')}</div>` : ''}
+    ${prox.length > 1 ? sec('Después') + `<div class="card plano">${prox.slice(1, 4).map(s => fila('#/d/sesion/' + s.id, `<div class="tit">${tituloSesionConDuracion(s.id)}</div><div class="meta">${chip(estadoSesionDep(s.id))}</div>`, badgeDia(s.fechaPrevista))).join('')}</div>` : ''}
     ${sec('Tu seguimiento', `<a href="#/d/seguimiento" class="sub">Ver todo</a>`)}
     <div class="tiles">
       <a class="tile" href="#/d/seguimiento"><span class="n">${peso ? fmtNum(peso.peso) : '—'}<small> kg</small></span><span class="t">Último peso</span><span class="m">${peso ? fmtFH(peso.fechaHora) : ''}</span></a>
@@ -1359,7 +1408,7 @@ function vPlan() {
     if (p && !accesibleParaDeportista(p.autorOrigen, DEP)) return `<div class="fila">${badgeDia(null)}<div class="cuerpo"><div class="tit">Sesión de un entrenador anterior</div><div class="meta">${chip('bloqueado')}</div></div></div>`;
     const e = !p ? chip('borrador', 'Borrador tuyo') : chip(estadoSesionDep(s.id));
     const canc = p && intentosDe(s.id).some(x => x.estado === 'cancelada') && estadoSesionDep(s.id) === 'pendiente' ? chip('cancelada', 'Intento cancelado') : '';
-    return fila('#/d/sesion/' + s.id, `<div class="tit">${esc(nombreSesion(s.id))}</div><div class="meta">${e} ${canc}</div>`, badgeDia(s.fechaPrevista, estadoSesionDep(s.id) === 'finalizada')); };
+    return fila('#/d/sesion/' + s.id, `<div class="tit">${tituloSesionConDuracion(s.id)}</div><div class="meta">${e} ${canc}</div>`, badgeDia(s.fechaPrevista, estadoSesionDep(s.id) === 'finalizada')); };
   const bloques = progs.map(pr => {
     if (!accesibleParaDeportista(pr.autorOrigen, DEP)) return `<section class="card">${chip('bloqueado')}<h2 style="margin-top:6px">Programación de un entrenador anterior</h2><p class="sub">Su contenido no está disponible sin vinculación activa. Tus resultados siguen en el historial.</p></section>`;
     const micros = mesosDe(pr.id).flatMap(me => microsDe(me.id));
@@ -1383,7 +1432,7 @@ function vSesionDep(id) {
   else accion = nota(esc(sinCodigos(ei.motivo)), 'ambar') + (ei.otro ? enlace('Ir al entrenamiento en curso', '#/d/entreno/' + ei.otro, 'ton') : '');
   if (ei.finalizada) accion += enlace('Ver el resultado', '#/d/entreno/' + ints.find(e => e.estado === 'finalizada').id, 'ton');
   return `<div class="estrecho"><a class="volver" href="#/d/plan">${ico('atras')}Plan</a>
-    <div class="hero-cab">${badgeDia(s.fechaPrevista)}<div class="cuerpo"><h1>${esc(p.nombre)}</h1><p class="sub">Versión ${p.numero} · ${resumenPrescrito(p.id)}</p>${p.creador === U_DEP ? `<p class="sub">Copia creada por ti · autor de origen ${esc(nombreUsuario(p.autorOrigen))}</p>` : ''}</div></div>
+    <div class="hero-cab">${badgeDia(s.fechaPrevista)}<div class="cuerpo"><h1>${esc(p.nombre)} ${etiquetaDuracion(p.id)}</h1><p class="sub">Versión ${p.numero} · ${resumenPrescrito(p.id)}</p>${p.creador === U_DEP ? `<p class="sub">Copia creada por ti · autor de origen ${esc(nombreUsuario(p.autorOrigen))}</p>` : ''}</div></div>
     <section class="card"><div class="acciones col" style="margin-top:0">${accion}</div></section>
     ${sec('Lo previsto')}${p.indicaciones ? nota(esc(p.indicaciones), 'info') : ''}${listaPrescripcion(p.id)}
     ${ints.length ? sec('Intentos') + `<div class="card plano">${ints.map(e => fila('#/d/entreno/' + e.id, `<div class="tit">${fmtFH(e.inicio)}</div><div class="meta">${chip(e.estado)} · versión ${porId('versiones', e.version).numero}</div>`)).join('')}</div>` : ''}</div>`;
@@ -1645,7 +1694,7 @@ function vEntreno(id) {
       p.total ? 'Descartar pendientes y cancelar' : 'Sí, cancelar', 'cancelar', `data-id="${id}" ${p.total ? '' : 'data-sinpend="1"'}`, p.total ? 'Volver a revisar' : 'No', p.total ? 'revisar' : 'no-confirmar', `data-id="${id}"`)
     : btn('Cancelar entrenamiento', 'pedir-confirmar', `data-clave="cancelar-${id}"`, 'discreto');
   return `<div class="${vista === 'sesion' ? 'ancho-ent' : 'estrecho'}"><a class="volver" href="#/d/inicio">${ico('atras')}Salir · sigue en curso</a>
-    <h1>${esc(tituloEntreno(e))}</h1>
+    <h1>${tituloEntrenoConDuracion(e)}</h1>
     <p class="sub">${chip('en curso')} ${fechasEntreno(e)}${v ? ` · versión ${v.numero}` : ''}</p>
     <div class="progreso"><span class="sub">${plural(hechas, 'serie registrada', 'series registradas')}${previstas ? ` de ${previstas} previstas` : ''}</span>${previstas ? `<div class="barra" role="img" aria-label="${pct} %"><i style="width:${pct}%"></i></div>` : ''}</div>
     <div class="vista-sw"><div class="seg" role="group" aria-label="Vista del entrenamiento">${[['series', 'Por series'], ['sesion', 'Sesión']].map(([k, n]) => `<button type="button" data-a="vista-ent" data-v="${k}" aria-pressed="${vista === k}">${n}</button>`).join('')}</div>
@@ -1674,7 +1723,7 @@ function vDetalleIntento(id) {
   const porMusculo = {}; for (const [er] of validas) for (const m of ejercicio(er.ejercicio).musculos) porMusculo[m] = (porMusculo[m] || 0) + 1;
   const fin = e.finalizacion || e.cancelacion;
   const volver = esEntrenador() ? `<a class="volver" href="#/c/deportista/${e.deportista}/entrenamientos">${ico('atras')}Entrenamientos de Álex</a>` : `<a class="volver" href="#/d/historial">${ico('atras')}Historial</a>`;
-  let h = `${volver}<h1>${esc(tituloEntreno(e))}</h1><p class="sub">${chip(e.estado)} ${fechasEntreno(e)}${fin ? ` · ${minutos(e.inicio, fin)} min` : ''}${v && acc ? ` · versión ${v.numero}` : ''}</p>${e.notas ? `<p>“${esc(e.notas)}”</p>` : ''}`;
+  let h = `${volver}<h1>${tituloEntrenoConDuracion(e)}</h1><p class="sub">${chip(e.estado)} ${fechasEntreno(e)}${fin ? ` · ${minutos(e.inicio, fin)} min` : ''}${v && acc ? ` · versión ${v.numero}` : ''}</p>${e.notas ? `<p>“${esc(e.notas)}”</p>` : ''}`;
   if (e.estado === 'en curso') h += nota('En curso: los resultados son provisionales.', 'info');
   if (e.estado === 'cancelada') h += nota('Cancelado: se conserva para consulta, no cuenta en las estadísticas y no tiene motivos de omisión.', 'ambar');
   if (e.estado === 'finalizada') {
@@ -1722,7 +1771,7 @@ function vHistorial() {
   const ents = S.entrenamientos.filter(e => e.deportista === DEP).sort((a, b) => b.inicio.localeCompare(a.inicio));
   const fin = ents.filter(e => e.estado === 'finalizada').length, canc = ents.filter(e => e.estado === 'cancelada').length;
   return `<h1>Historial</h1><div class="tiles dos"><div class="tile"><span class="n">${fin}</span><span class="t">Realizados</span></div><div class="tile"><span class="n">${canc}</span><span class="t">Cancelados</span></div></div>
-    ${ents.length ? `<div class="card plano">${ents.map(e => fila('#/d/entreno/' + e.id, `<div class="tit">${esc(tituloEntreno(e))}</div><div class="meta">${chip(e.estado)} ${fechasEntreno(e)} · ${plural(seriesRegistradas(e.id), 'serie', 'series')}</div>`, badgeDia(fechaLocal(new Date(e.inicio)), e.estado === 'finalizada'))).join('')}</div>` : `<p class="vacio">Sin entrenamientos.</p>`}`;
+    ${ents.length ? `<div class="card plano">${ents.map(e => fila('#/d/entreno/' + e.id, `<div class="tit">${tituloEntrenoConDuracion(e)}</div><div class="meta">${chip(e.estado)} ${fechasEntreno(e)} · ${plural(seriesRegistradas(e.id), 'serie', 'series')}</div>`, badgeDia(fechaLocal(new Date(e.inicio)), e.estado === 'finalizada'))).join('')}</div>` : `<p class="vacio">Sin entrenamientos.</p>`}`;
 }
 
 /* ---------- seguimiento ---------- */
