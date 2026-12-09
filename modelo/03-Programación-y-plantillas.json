@@ -1,0 +1,531 @@
+{
+  "entidades": [
+    {
+      "id": "p3-e1",
+      "nombre": "PLANTILLA",
+      "atributos": [
+        "Código de entrenador",
+        "Código de plantilla",
+        "Estado",
+        "Fecha de creación"
+      ],
+      "clave": [
+        "Código de plantilla"
+      ],
+      "foranea": [
+        "Código de entrenador"
+      ],
+      "x": 1071,
+      "y": 125
+    },
+    {
+      "id": "p3-e2",
+      "nombre": "PROGRAMACIÓN",
+      "atributos": [
+        "Código de usuario · creador",
+        "Código de usuario · origen",
+        "Código de programación",
+        "Nombre",
+        "Objetivo",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Estado"
+      ],
+      "clave": [
+        "Código de programación"
+      ],
+      "foranea": [
+        "Código de usuario · creador",
+        "Código de usuario · origen"
+      ],
+      "x": 161,
+      "y": 1044
+    },
+    {
+      "id": "p3-e3",
+      "nombre": "MESOCICLO",
+      "atributos": [
+        "Código de programación",
+        "Código de usuario · origen",
+        "Código de mesociclo",
+        "Número",
+        "Nombre",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Fase",
+        "Objetivos",
+        "Prioridades"
+      ],
+      "clave": [
+        "Código de mesociclo"
+      ],
+      "foranea": [
+        "Código de programación",
+        "Código de usuario · origen"
+      ],
+      "x": 798,
+      "y": 1072
+    },
+    {
+      "id": "p3-e4",
+      "nombre": "MICROCICLO",
+      "atributos": [
+        "Código de mesociclo",
+        "Código de usuario · origen",
+        "Código de microciclo",
+        "Número",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Tipo",
+        "Día de inicio relativo",
+        "Duración en días"
+      ],
+      "clave": [
+        "Código de microciclo"
+      ],
+      "foranea": [
+        "Código de mesociclo",
+        "Código de usuario · origen"
+      ],
+      "x": 1435,
+      "y": 1072
+    },
+    {
+      "id": "p3-e5",
+      "nombre": "SESIÓN PLANIFICADA",
+      "atributos": [
+        "Código de usuario · origen",
+        "Código de sesión planificada",
+        "Fecha prevista",
+        "Orden",
+        "Fecha y hora de archivo heredado",
+        "Día en el microciclo"
+      ],
+      "clave": [
+        "Código de sesión planificada"
+      ],
+      "foranea": [
+        "Código de usuario · origen"
+      ],
+      "x": 2071,
+      "y": 1054
+    },
+    {
+      "id": "p3-e6",
+      "nombre": "ENTRENADOR",
+      "atributos": [
+        "Código de usuario",
+        "Código de entrenador",
+        "Especialidad"
+      ],
+      "clave": [
+        "Código de entrenador"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 70,
+      "y": 127
+    },
+    {
+      "id": "p3-e7",
+      "nombre": "VERSIÓN DE SESIÓN PLANIFICADA",
+      "atributos": [
+        "Código de sesión planificada",
+        "Código de usuario · creador",
+        "Código de usuario · origen",
+        "Código de versión",
+        "Número de versión",
+        "Nombre",
+        "Estado",
+        "Fecha de creación",
+        "Fecha de publicación",
+        "Indicaciones",
+        "Motivo del cambio"
+      ],
+      "clave": [
+        "Código de versión"
+      ],
+      "foranea": [
+        "Código de sesión planificada",
+        "Código de usuario · creador",
+        "Código de usuario · origen"
+      ],
+      "x": 2572,
+      "y": 1074
+    },
+    {
+      "id": "p3-e8",
+      "nombre": "USUARIO",
+      "atributos": [
+        "Código de usuario",
+        "Nombre",
+        "Apellidos",
+        "Email",
+        "Teléfono",
+        "Fecha de nacimiento",
+        "Unidad de peso",
+        "Inicio de semana"
+      ],
+      "clave": [
+        "Código de usuario"
+      ],
+      "foranea": [],
+      "x": 889,
+      "y": 1987
+    },
+    {
+      "id": "p3-e9",
+      "nombre": "DEPORTISTA",
+      "atributos": [
+        "Código de usuario",
+        "Código de deportista",
+        "Nivel"
+      ],
+      "clave": [
+        "Código de deportista"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 1981,
+      "y": 1996
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "p3-r68",
+      "nombre": "diseña",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 560,
+      "y": 1655,
+      "conexiones": [
+        {
+          "entidad": "p3-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r69",
+      "nombre": "se asigna a",
+      "atributos": [
+        "Código de deportista",
+        "Código de programación"
+      ],
+      "clave": [
+        "Código de programación"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de programación"
+      ],
+      "x": 1133,
+      "y": 1713,
+      "conexiones": [
+        {
+          "entidad": "p3-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e2",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p3-r70",
+      "nombre": "se divide en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 514,
+      "y": 1066,
+      "conexiones": [
+        {
+          "entidad": "p3-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r71",
+      "nombre": "se organiza en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1152,
+      "y": 1066,
+      "conexiones": [
+        {
+          "entidad": "p3-e3",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r72",
+      "nombre": "incluye",
+      "atributos": [
+        "Código de microciclo",
+        "Código de sesión planificada"
+      ],
+      "clave": [
+        "Código de sesión planificada"
+      ],
+      "foranea": [
+        "Código de microciclo",
+        "Código de sesión planificada"
+      ],
+      "x": 1788,
+      "y": 1066,
+      "conexiones": [
+        {
+          "entidad": "p3-e4",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e5",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p3-r73",
+      "nombre": "recibe",
+      "atributos": [
+        "Código de deportista",
+        "Código de sesión planificada"
+      ],
+      "clave": [
+        "Código de sesión planificada"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de sesión planificada"
+      ],
+      "x": 2016,
+      "y": 1528,
+      "conexiones": [
+        {
+          "entidad": "p3-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e5",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p3-r74",
+      "nombre": "se versiona en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2444,
+      "y": 1251,
+      "conexiones": [
+        {
+          "entidad": "p3-e5",
+          "cardinalidad": "1",
+          "obligatoria": true
+        },
+        {
+          "entidad": "p3-e7",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r75",
+      "nombre": "origina la programación",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 250,
+      "y": 1539,
+      "conexiones": [
+        {
+          "entidad": "p3-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r76",
+      "nombre": "origina el mesociclo",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 888,
+      "y": 1528,
+      "conexiones": [
+        {
+          "entidad": "p3-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r77",
+      "nombre": "origina el microciclo",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1197,
+      "y": 1528,
+      "conexiones": [
+        {
+          "entidad": "p3-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r78",
+      "nombre": "origina la sesión",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1516,
+      "y": 1528,
+      "conexiones": [
+        {
+          "entidad": "p3-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e5",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r79",
+      "nombre": "guarda",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 606,
+      "y": 119,
+      "conexiones": [
+        {
+          "entidad": "p3-e6",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e1",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p3-r80",
+      "nombre": "contiene la programación",
+      "atributos": [
+        "Código de plantilla",
+        "Código de programación"
+      ],
+      "clave": [
+        "Código de plantilla"
+      ],
+      "foranea": [
+        "Código de plantilla",
+        "Código de programación"
+      ],
+      "x": 621,
+      "y": 558,
+      "conexiones": [
+        {
+          "entidad": "p3-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p3-r81",
+      "nombre": "contiene la sesión",
+      "atributos": [
+        "Código de plantilla",
+        "Código de sesión planificada"
+      ],
+      "clave": [
+        "Código de plantilla"
+      ],
+      "foranea": [
+        "Código de plantilla",
+        "Código de sesión planificada"
+      ],
+      "x": 1579,
+      "y": 558,
+      "conexiones": [
+        {
+          "entidad": "p3-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p3-e5",
+          "cardinalidad": "1",
+          "obligatoria": false
+        }
+      ]
+    }
+  ]
+}

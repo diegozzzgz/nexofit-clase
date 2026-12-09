@@ -1,0 +1,241 @@
+{
+  "entidades": [
+    {
+      "id": "p6-e1",
+      "nombre": "EJERCICIO",
+      "atributos": [
+        "Código de ejercicio",
+        "Nombre",
+        "Tipo de registro",
+        "Material",
+        "Categoría",
+        "Estado"
+      ],
+      "clave": [
+        "Código de ejercicio"
+      ],
+      "foranea": [],
+      "x": 889,
+      "y": 126
+    },
+    {
+      "id": "p6-e2",
+      "nombre": "MÚSCULO",
+      "atributos": [
+        "Código de grupo",
+        "Código de músculo",
+        "Nombre"
+      ],
+      "clave": [
+        "Código de músculo"
+      ],
+      "foranea": [
+        "Código de grupo"
+      ],
+      "x": 1890,
+      "y": 126
+    },
+    {
+      "id": "p6-e3",
+      "nombre": "GRUPO MUSCULAR",
+      "atributos": [
+        "Código de grupo",
+        "Nombre"
+      ],
+      "clave": [
+        "Código de grupo"
+      ],
+      "foranea": [],
+      "x": 1890,
+      "y": 936
+    },
+    {
+      "id": "p6-e4",
+      "nombre": "USUARIO",
+      "atributos": [
+        "Código de usuario",
+        "Nombre",
+        "Apellidos",
+        "Email",
+        "Teléfono",
+        "Fecha de nacimiento",
+        "Unidad de peso",
+        "Inicio de semana"
+      ],
+      "clave": [
+        "Código de usuario"
+      ],
+      "foranea": [],
+      "x": 70,
+      "y": 127
+    },
+    {
+      "id": "p6-e5",
+      "nombre": "EJERCICIO PRESCRITO",
+      "atributos": [
+        "Código de versión",
+        "Código de ejercicio",
+        "Código de usuario · origen",
+        "Código de prescripción",
+        "Orden",
+        "Indicaciones"
+      ],
+      "clave": [
+        "Código de prescripción"
+      ],
+      "foranea": [
+        "Código de versión",
+        "Código de ejercicio",
+        "Código de usuario · origen"
+      ],
+      "x": 525,
+      "y": 936
+    },
+    {
+      "id": "p6-e6",
+      "nombre": "EJERCICIO REALIZADO",
+      "atributos": [
+        "Código de sesión de entrenamiento",
+        "Código de ejercicio",
+        "Código de prescripción",
+        "Código de ejercicio realizado",
+        "Orden",
+        "Notas"
+      ],
+      "clave": [
+        "Código de ejercicio realizado"
+      ],
+      "foranea": [
+        "Código de sesión de entrenamiento",
+        "Código de ejercicio",
+        "Código de prescripción"
+      ],
+      "x": 1162,
+      "y": 936
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "p6-r27",
+      "nombre": "se prescribe en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 742,
+      "y": 524,
+      "conexiones": [
+        {
+          "entidad": "p6-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p6-e5",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p6-r28",
+      "nombre": "se realiza en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1060,
+      "y": 524,
+      "conexiones": [
+        {
+          "entidad": "p6-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p6-e6",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p6-r29",
+      "nombre": "trabaja como principal",
+      "atributos": [
+        "Código de ejercicio",
+        "Código de músculo"
+      ],
+      "clave": [
+        "Código de ejercicio",
+        "Código de músculo"
+      ],
+      "foranea": [
+        "Código de ejercicio",
+        "Código de músculo"
+      ],
+      "x": 1424,
+      "y": 119,
+      "conexiones": [
+        {
+          "entidad": "p6-e1",
+          "cardinalidad": "M",
+          "obligatoria": true
+        },
+        {
+          "entidad": "p6-e2",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p6-r30",
+      "nombre": "agrupa",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1925,
+      "y": 524,
+      "conexiones": [
+        {
+          "entidad": "p6-e3",
+          "cardinalidad": "1",
+          "obligatoria": true
+        },
+        {
+          "entidad": "p6-e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p6-r31",
+      "nombre": "crea",
+      "atributos": [
+        "Código de usuario",
+        "Código de ejercicio"
+      ],
+      "clave": [
+        "Código de ejercicio"
+      ],
+      "foranea": [
+        "Código de usuario",
+        "Código de ejercicio"
+      ],
+      "x": 514,
+      "y": 119,
+      "conexiones": [
+        {
+          "entidad": "p6-e4",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p6-e1",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    }
+  ]
+}

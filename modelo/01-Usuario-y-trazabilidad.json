@@ -1,0 +1,643 @@
+{
+  "entidades": [
+    {
+      "id": "p1-e1",
+      "nombre": "USUARIO",
+      "atributos": [
+        "Código de usuario",
+        "Nombre",
+        "Apellidos",
+        "Email",
+        "Teléfono",
+        "Fecha de nacimiento",
+        "Unidad de peso",
+        "Inicio de semana"
+      ],
+      "clave": [
+        "Código de usuario"
+      ],
+      "foranea": [],
+      "x": 1162,
+      "y": 996
+    },
+    {
+      "id": "p1-e2",
+      "nombre": "REGISTRO DE CAMBIO",
+      "atributos": [
+        "Código de usuario · autor",
+        "Código de cambio",
+        "Fecha y hora",
+        "Acción",
+        "Tipo de elemento",
+        "Código del elemento",
+        "Dato modificado",
+        "Valor anterior",
+        "Valor nuevo"
+      ],
+      "clave": [
+        "Código de cambio"
+      ],
+      "foranea": [
+        "Código de usuario · autor"
+      ],
+      "x": 1162,
+      "y": 1851
+    },
+    {
+      "id": "p1-e3",
+      "nombre": "PROGRAMACIÓN",
+      "atributos": [
+        "Código de usuario · creador",
+        "Código de deportista",
+        "Código de usuario · origen",
+        "Código de programación",
+        "Nombre",
+        "Objetivo",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Estado"
+      ],
+      "clave": [
+        "Código de programación"
+      ],
+      "foranea": [
+        "Código de usuario · creador",
+        "Código de deportista",
+        "Código de usuario · origen"
+      ],
+      "x": 70,
+      "y": 119
+    },
+    {
+      "id": "p1-e4",
+      "nombre": "MESOCICLO",
+      "atributos": [
+        "Código de programación",
+        "Código de usuario · origen",
+        "Código de mesociclo",
+        "Número",
+        "Nombre",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Fase",
+        "Objetivos",
+        "Prioridades"
+      ],
+      "clave": [
+        "Código de mesociclo"
+      ],
+      "foranea": [
+        "Código de programación",
+        "Código de usuario · origen"
+      ],
+      "x": 461,
+      "y": 121
+    },
+    {
+      "id": "p1-e5",
+      "nombre": "MICROCICLO",
+      "atributos": [
+        "Código de mesociclo",
+        "Código de usuario · origen",
+        "Código de microciclo",
+        "Número",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Tipo",
+        "Día de inicio relativo",
+        "Duración en días"
+      ],
+      "clave": [
+        "Código de microciclo"
+      ],
+      "foranea": [
+        "Código de mesociclo",
+        "Código de usuario · origen"
+      ],
+      "x": 853,
+      "y": 121
+    },
+    {
+      "id": "p1-e6",
+      "nombre": "SESIÓN PLANIFICADA",
+      "atributos": [
+        "Código de microciclo",
+        "Código de deportista",
+        "Código de usuario · origen",
+        "Código de sesión planificada",
+        "Fecha prevista",
+        "Orden",
+        "Fecha y hora de archivo heredado",
+        "Día en el microciclo"
+      ],
+      "clave": [
+        "Código de sesión planificada"
+      ],
+      "foranea": [
+        "Código de microciclo",
+        "Código de deportista",
+        "Código de usuario · origen"
+      ],
+      "x": 1244,
+      "y": 121
+    },
+    {
+      "id": "p1-e7",
+      "nombre": "VERSIÓN DE SESIÓN PLANIFICADA",
+      "atributos": [
+        "Código de sesión planificada",
+        "Código de usuario · creador",
+        "Código de usuario · origen",
+        "Código de versión",
+        "Número de versión",
+        "Nombre",
+        "Estado",
+        "Fecha de creación",
+        "Fecha de publicación",
+        "Indicaciones",
+        "Motivo del cambio"
+      ],
+      "clave": [
+        "Código de versión"
+      ],
+      "foranea": [
+        "Código de sesión planificada",
+        "Código de usuario · creador",
+        "Código de usuario · origen"
+      ],
+      "x": 1635,
+      "y": 119
+    },
+    {
+      "id": "p1-e8",
+      "nombre": "EJERCICIO PRESCRITO",
+      "atributos": [
+        "Código de versión",
+        "Código de ejercicio",
+        "Código de usuario · origen",
+        "Código de prescripción",
+        "Orden",
+        "Indicaciones"
+      ],
+      "clave": [
+        "Código de prescripción"
+      ],
+      "foranea": [
+        "Código de versión",
+        "Código de ejercicio",
+        "Código de usuario · origen"
+      ],
+      "x": 2026,
+      "y": 121
+    },
+    {
+      "id": "p1-e9",
+      "nombre": "SERIE PRESCRITA",
+      "atributos": [
+        "Código de prescripción",
+        "Código de usuario · origen",
+        "Código de serie prescrita",
+        "Número",
+        "Modalidad",
+        "Calentamiento",
+        "Repeticiones objetivo",
+        "Repeticiones objetivo derecha",
+        "Repeticiones objetivo izquierda",
+        "Carga objetivo",
+        "Carga objetivo derecha",
+        "Carga objetivo izquierda",
+        "RIR objetivo",
+        "RIR objetivo derecha",
+        "RIR objetivo izquierda",
+        "Duración objetivo",
+        "Duración objetivo derecha",
+        "Duración objetivo izquierda",
+        "Distancia objetivo",
+        "Descanso",
+        "Técnica avanzada",
+        "Otra técnica",
+        "Notas de técnica"
+      ],
+      "clave": [
+        "Código de serie prescrita"
+      ],
+      "foranea": [
+        "Código de prescripción",
+        "Código de usuario · origen"
+      ],
+      "x": 2418,
+      "y": 121
+    },
+    {
+      "id": "p1-e10",
+      "nombre": "ENTRENADOR",
+      "atributos": [
+        "Código de usuario",
+        "Código de entrenador",
+        "Especialidad"
+      ],
+      "clave": [
+        "Código de entrenador"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 161,
+      "y": 987
+    },
+    {
+      "id": "p1-e11",
+      "nombre": "DEPORTISTA",
+      "atributos": [
+        "Código de usuario",
+        "Código de deportista",
+        "Nivel"
+      ],
+      "clave": [
+        "Código de deportista"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 161,
+      "y": 1736
+    },
+    {
+      "id": "p1-e12",
+      "nombre": "EJERCICIO",
+      "atributos": [
+        "Código de ejercicio",
+        "Nombre",
+        "Tipo de registro",
+        "Material",
+        "Categoría",
+        "Estado"
+      ],
+      "clave": [
+        "Código de ejercicio"
+      ],
+      "foranea": [],
+      "x": 2254,
+      "y": 872
+    },
+    {
+      "id": "p1-e13",
+      "nombre": "OBJETIVO",
+      "atributos": [
+        "Código de deportista",
+        "Código de usuario · autor",
+        "Código de objetivo",
+        "Medida",
+        "Periodo de referencia",
+        "Valor objetivo",
+        "Unidad",
+        "Fecha y hora de inicio de vigencia",
+        "Fecha y hora de fin de vigencia",
+        "Fecha objetivo",
+        "Fecha y hora de cancelación"
+      ],
+      "clave": [
+        "Código de objetivo"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de usuario · autor"
+      ],
+      "x": 2254,
+      "y": 1449
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "p1-r46",
+      "nombre": "ejerce como entrenador",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 696,
+      "y": 979,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e10",
+          "cardinalidad": "1",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r47",
+      "nombre": "ejerce como deportista",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 696,
+      "y": 1383,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e11",
+          "cardinalidad": "1",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r48",
+      "nombre": "diseña",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 687,
+      "y": 632,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r49",
+      "nombre": "prepara",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1506,
+      "y": 575,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e7",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r50",
+      "nombre": "origina la programación",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 523,
+      "y": 436,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r51",
+      "nombre": "origina la versión",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1406,
+      "y": 390,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e7",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r52",
+      "nombre": "origina el mesociclo",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 815,
+      "y": 447,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r53",
+      "nombre": "origina el microciclo",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 960,
+      "y": 632,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e5",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r54",
+      "nombre": "origina la sesión",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1233,
+      "y": 575,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e6",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r55",
+      "nombre": "origina el ejercicio prescrito",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1762,
+      "y": 575,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e8",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r56",
+      "nombre": "origina la serie prescrita",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1790,
+      "y": 390,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e9",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r57",
+      "nombre": "crea",
+      "atributos": [
+        "Código de usuario",
+        "Código de ejercicio"
+      ],
+      "clave": [
+        "Código de ejercicio"
+      ],
+      "foranea": [
+        "Código de usuario",
+        "Código de ejercicio"
+      ],
+      "x": 1907,
+      "y": 955,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e12",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p1-r58",
+      "nombre": "establece",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1907,
+      "y": 1233,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e13",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r59",
+      "nombre": "efectúa",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1197,
+      "y": 1441,
+      "conexiones": [
+        {
+          "entidad": "p1-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p1-r60",
+      "nombre": "afecta a",
+      "atributos": [
+        "Código de deportista",
+        "Código de cambio"
+      ],
+      "clave": [
+        "Código de cambio"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de cambio"
+      ],
+      "x": 696,
+      "y": 1730,
+      "conexiones": [
+        {
+          "entidad": "p1-e11",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p1-e2",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    }
+  ]
+}

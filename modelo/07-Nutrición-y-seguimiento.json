@@ -1,0 +1,404 @@
+{
+  "entidades": [
+    {
+      "id": "p7-e1",
+      "nombre": "CONSUMO",
+      "atributos": [
+        "Código de deportista",
+        "Código de alimento",
+        "Código de consumo",
+        "Fecha",
+        "Comida",
+        "Cantidad",
+        "Etapa del día de cambio"
+      ],
+      "clave": [
+        "Código de consumo"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de alimento"
+      ],
+      "x": 343,
+      "y": 869
+    },
+    {
+      "id": "p7-e2",
+      "nombre": "ALIMENTO",
+      "atributos": [
+        "Código de alimento",
+        "Nombre",
+        "Marca",
+        "Calorías por 100 g",
+        "Proteínas por 100 g",
+        "Hidratos por 100 g",
+        "Grasas por 100 g"
+      ],
+      "clave": [
+        "Código de alimento"
+      ],
+      "foranea": [],
+      "x": 343,
+      "y": 1680
+    },
+    {
+      "id": "p7-e3",
+      "nombre": "REGISTRO DE PESO CORPORAL",
+      "atributos": [
+        "Código de deportista",
+        "Código de registro de peso",
+        "Fecha y hora",
+        "Peso"
+      ],
+      "clave": [
+        "Código de registro de peso"
+      ],
+      "foranea": [
+        "Código de deportista"
+      ],
+      "x": 934,
+      "y": 987
+    },
+    {
+      "id": "p7-e4",
+      "nombre": "OBJETIVO",
+      "atributos": [
+        "Código de deportista",
+        "Código de usuario · autor",
+        "Código de objetivo",
+        "Medida",
+        "Periodo de referencia",
+        "Valor objetivo",
+        "Unidad",
+        "Fecha y hora de inicio de vigencia",
+        "Fecha y hora de fin de vigencia",
+        "Fecha objetivo",
+        "Fecha y hora de cancelación"
+      ],
+      "clave": [
+        "Código de objetivo"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de usuario · autor"
+      ],
+      "x": 1518,
+      "y": 987
+    },
+    {
+      "id": "p7-e5",
+      "nombre": "REVISIÓN",
+      "atributos": [
+        "Código de deportista",
+        "Código de revisión",
+        "Fecha",
+        "Inicio del periodo revisado",
+        "Fin del periodo revisado",
+        "Media diaria de pasos declarada",
+        "Número de comidas libres",
+        "Comentario general"
+      ],
+      "clave": [
+        "Código de revisión"
+      ],
+      "foranea": [
+        "Código de deportista"
+      ],
+      "x": 2254,
+      "y": 869
+    },
+    {
+      "id": "p7-e6",
+      "nombre": "VALORACIÓN",
+      "atributos": [
+        "Código de revisión",
+        "Código de aspecto",
+        "Código de valoración",
+        "Puntuación",
+        "Comentario"
+      ],
+      "clave": [
+        "Código de valoración"
+      ],
+      "foranea": [
+        "Código de revisión",
+        "Código de aspecto"
+      ],
+      "x": 2254,
+      "y": 1620
+    },
+    {
+      "id": "p7-e7",
+      "nombre": "ASPECTO DE REVISIÓN",
+      "atributos": [
+        "Código de aspecto",
+        "Nombre",
+        "Grupo"
+      ],
+      "clave": [
+        "Código de aspecto"
+      ],
+      "foranea": [],
+      "x": 1617,
+      "y": 1680
+    },
+    {
+      "id": "p7-e8",
+      "nombre": "VINCULACIÓN ENTRENADOR–DEPORTISTA",
+      "atributos": [
+        "Código de entrenador",
+        "Código de deportista",
+        "Código de invitación",
+        "Código de vinculación",
+        "Fecha y hora de inicio",
+        "Fecha y hora de fin"
+      ],
+      "clave": [
+        "Código de vinculación"
+      ],
+      "foranea": [
+        "Código de entrenador",
+        "Código de deportista",
+        "Código de invitación"
+      ],
+      "x": 70,
+      "y": 120
+    },
+    {
+      "id": "p7-e9",
+      "nombre": "DEPORTISTA",
+      "atributos": [
+        "Código de usuario",
+        "Código de deportista",
+        "Nivel"
+      ],
+      "clave": [
+        "Código de deportista"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 980,
+      "y": 119
+    },
+    {
+      "id": "p7-e10",
+      "nombre": "USUARIO",
+      "atributos": [
+        "Código de usuario",
+        "Nombre",
+        "Apellidos",
+        "Email",
+        "Teléfono",
+        "Fecha de nacimiento",
+        "Unidad de peso",
+        "Inicio de semana"
+      ],
+      "clave": [
+        "Código de usuario"
+      ],
+      "foranea": [],
+      "x": 1890,
+      "y": 120
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "p7-r85",
+      "nombre": "registra",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 696,
+      "y": 493,
+      "conexiones": [
+        {
+          "entidad": "p7-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e1",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r86",
+      "nombre": "se consume en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 378,
+      "y": 1267,
+      "conexiones": [
+        {
+          "entidad": "p7-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e1",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r87",
+      "nombre": "incluye",
+      "atributos": [
+        "Código de vinculación",
+        "Código de consumo"
+      ],
+      "clave": [
+        "Código de consumo"
+      ],
+      "foranea": [
+        "Código de vinculación",
+        "Código de consumo"
+      ],
+      "x": 241,
+      "y": 493,
+      "conexiones": [
+        {
+          "entidad": "p7-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e1",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p7-r88",
+      "nombre": "se pesa en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 979,
+      "y": 540,
+      "conexiones": [
+        {
+          "entidad": "p7-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r89",
+      "nombre": "persigue",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1288,
+      "y": 540,
+      "conexiones": [
+        {
+          "entidad": "p7-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r90",
+      "nombre": "establece",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1743,
+      "y": 540,
+      "conexiones": [
+        {
+          "entidad": "p7-e10",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r91",
+      "nombre": "es revisado en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1634,
+      "y": 355,
+      "conexiones": [
+        {
+          "entidad": "p7-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e5",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r92",
+      "nombre": "recoge",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2289,
+      "y": 1233,
+      "conexiones": [
+        {
+          "entidad": "p7-e5",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e6",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p7-r93",
+      "nombre": "se valora en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1970,
+      "y": 1672,
+      "conexiones": [
+        {
+          "entidad": "p7-e7",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p7-e6",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    }
+  ]
+}

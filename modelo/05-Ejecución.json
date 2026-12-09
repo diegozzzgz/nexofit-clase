@@ -1,0 +1,539 @@
+{
+  "entidades": [
+    {
+      "id": "p5-e1",
+      "nombre": "SESIÓN DE ENTRENAMIENTO",
+      "atributos": [
+        "Código de deportista",
+        "Código de sesión de entrenamiento",
+        "Estado",
+        "Fecha y hora de inicio",
+        "Fecha y hora de finalización",
+        "Fecha y hora de cancelación",
+        "Esfuerzo percibido",
+        "Notas"
+      ],
+      "clave": [
+        "Código de sesión de entrenamiento"
+      ],
+      "foranea": [
+        "Código de deportista"
+      ],
+      "x": 220,
+      "y": 810
+    },
+    {
+      "id": "p5-e2",
+      "nombre": "EJERCICIO REALIZADO",
+      "atributos": [
+        "Código de sesión de entrenamiento",
+        "Código de ejercicio",
+        "Código de ejercicio realizado",
+        "Orden",
+        "Notas"
+      ],
+      "clave": [
+        "Código de ejercicio realizado"
+      ],
+      "foranea": [
+        "Código de sesión de entrenamiento",
+        "Código de ejercicio"
+      ],
+      "x": 862,
+      "y": 801
+    },
+    {
+      "id": "p5-e3",
+      "nombre": "SERIE REALIZADA",
+      "atributos": [
+        "Código de ejercicio realizado",
+        "Código de serie",
+        "Número",
+        "Modalidad",
+        "Calentamiento",
+        "Al fallo",
+        "Repeticiones",
+        "Repeticiones derecha",
+        "Repeticiones izquierda",
+        "Carga",
+        "Carga derecha",
+        "Carga izquierda",
+        "RIR",
+        "RIR derecha",
+        "RIR izquierda",
+        "Duración",
+        "Duración derecha",
+        "Duración izquierda",
+        "Distancia",
+        "Técnica avanzada",
+        "Otra técnica",
+        "Notas de técnica"
+      ],
+      "clave": [
+        "Código de serie"
+      ],
+      "foranea": [
+        "Código de ejercicio realizado"
+      ],
+      "x": 1681,
+      "y": 810
+    },
+    {
+      "id": "p5-e4",
+      "nombre": "MOTIVO DE OMISIÓN",
+      "atributos": [
+        "Código de sesión de entrenamiento",
+        "Código de motivo",
+        "Tipo de motivo",
+        "Nota"
+      ],
+      "clave": [
+        "Código de motivo"
+      ],
+      "foranea": [
+        "Código de sesión de entrenamiento"
+      ],
+      "x": 498,
+      "y": 1503
+    },
+    {
+      "id": "p5-e5",
+      "nombre": "SERIE POR REGISTRAR",
+      "atributos": [
+        "Código de ejercicio realizado",
+        "Código de serie · referencia",
+        "Código de serie por registrar",
+        "Número",
+        "Modalidad"
+      ],
+      "clave": [
+        "Código de serie por registrar"
+      ],
+      "foranea": [
+        "Código de ejercicio realizado",
+        "Código de serie · referencia"
+      ],
+      "x": 1408,
+      "y": 1562
+    },
+    {
+      "id": "p5-e6",
+      "nombre": "DEPORTISTA",
+      "atributos": [
+        "Código de usuario",
+        "Código de deportista",
+        "Nivel"
+      ],
+      "clave": [
+        "Código de deportista"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 70,
+      "y": 1505
+    },
+    {
+      "id": "p5-e7",
+      "nombre": "VERSIÓN DE SESIÓN PLANIFICADA",
+      "atributos": [
+        "Código de sesión planificada",
+        "Código de usuario · creador",
+        "Código de usuario · origen",
+        "Código de versión",
+        "Número de versión",
+        "Nombre",
+        "Estado",
+        "Fecha de creación",
+        "Fecha de publicación",
+        "Indicaciones",
+        "Motivo del cambio"
+      ],
+      "clave": [
+        "Código de versión"
+      ],
+      "foranea": [
+        "Código de sesión planificada",
+        "Código de usuario · creador",
+        "Código de usuario · origen"
+      ],
+      "x": 88,
+      "y": 2198
+    },
+    {
+      "id": "p5-e8",
+      "nombre": "EJERCICIO",
+      "atributos": [
+        "Código de usuario · creador",
+        "Código de ejercicio",
+        "Nombre",
+        "Tipo de registro",
+        "Material",
+        "Categoría",
+        "Estado"
+      ],
+      "clave": [
+        "Código de ejercicio"
+      ],
+      "foranea": [
+        "Código de usuario · creador"
+      ],
+      "x": 862,
+      "y": 119
+    },
+    {
+      "id": "p5-e9",
+      "nombre": "EJERCICIO PRESCRITO",
+      "atributos": [
+        "Código de versión",
+        "Código de ejercicio",
+        "Código de usuario · origen",
+        "Código de prescripción",
+        "Orden",
+        "Indicaciones"
+      ],
+      "clave": [
+        "Código de prescripción"
+      ],
+      "foranea": [
+        "Código de versión",
+        "Código de ejercicio",
+        "Código de usuario · origen"
+      ],
+      "x": 907,
+      "y": 2198
+    },
+    {
+      "id": "p5-e10",
+      "nombre": "SERIE PRESCRITA",
+      "atributos": [
+        "Código de prescripción",
+        "Código de usuario · origen",
+        "Código de serie prescrita",
+        "Número",
+        "Modalidad",
+        "Calentamiento",
+        "Repeticiones objetivo",
+        "Repeticiones objetivo derecha",
+        "Repeticiones objetivo izquierda",
+        "Carga objetivo",
+        "Carga objetivo derecha",
+        "Carga objetivo izquierda",
+        "RIR objetivo",
+        "RIR objetivo derecha",
+        "RIR objetivo izquierda",
+        "Duración objetivo",
+        "Duración objetivo derecha",
+        "Duración objetivo izquierda",
+        "Distancia objetivo",
+        "Descanso",
+        "Técnica avanzada",
+        "Otra técnica",
+        "Notas de técnica"
+      ],
+      "clave": [
+        "Código de serie prescrita"
+      ],
+      "foranea": [
+        "Código de prescripción",
+        "Código de usuario · origen"
+      ],
+      "x": 1863,
+      "y": 2196
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "p5-r89",
+      "nombre": "realiza",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 178,
+      "y": 1150,
+      "conexiones": [
+        {
+          "entidad": "p5-e6",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e1",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p5-r90",
+      "nombre": "guía",
+      "atributos": [
+        "Código de versión",
+        "Código de sesión de entrenamiento"
+      ],
+      "clave": [
+        "Código de sesión de entrenamiento"
+      ],
+      "foranea": [
+        "Código de versión",
+        "Código de sesión de entrenamiento"
+      ],
+      "x": 205,
+      "y": 1681,
+      "conexiones": [
+        {
+          "entidad": "p5-e7",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e1",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p5-r91",
+      "nombre": "contiene",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 578,
+      "y": 804,
+      "conexiones": [
+        {
+          "entidad": "p5-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p5-r92",
+      "nombre": "se realiza en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 897,
+      "y": 330,
+      "conexiones": [
+        {
+          "entidad": "p5-e8",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e2",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p5-r93",
+      "nombre": "se compone de",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1306,
+      "y": 804,
+      "conexiones": [
+        {
+          "entidad": "p5-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p5-r94",
+      "nombre": "se ejecuta en",
+      "atributos": [
+        "Código de prescripción",
+        "Código de ejercicio realizado"
+      ],
+      "clave": [
+        "Código de ejercicio realizado"
+      ],
+      "foranea": [
+        "Código de prescripción",
+        "Código de ejercicio realizado"
+      ],
+      "x": 979,
+      "y": 1497,
+      "conexiones": [
+        {
+          "entidad": "p5-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e2",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p5-r95",
+      "nombre": "se cumple en",
+      "atributos": [
+        "Código de serie prescrita",
+        "Código de serie"
+      ],
+      "clave": [
+        "Código de serie"
+      ],
+      "foranea": [
+        "Código de serie prescrita",
+        "Código de serie"
+      ],
+      "x": 1798,
+      "y": 1497,
+      "conexiones": [
+        {
+          "entidad": "p5-e10",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e3",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p5-r96",
+      "nombre": "anota",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 451,
+      "y": 1150,
+      "conexiones": [
+        {
+          "entidad": "p5-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p5-r97",
+      "nombre": "motiva la omisión del ejercicio",
+      "atributos": [
+        "Código de prescripción",
+        "Código de motivo"
+      ],
+      "clave": [
+        "Código de motivo"
+      ],
+      "foranea": [
+        "Código de prescripción",
+        "Código de motivo"
+      ],
+      "x": 795,
+      "y": 1843,
+      "conexiones": [
+        {
+          "entidad": "p5-e9",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e4",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p5-r98",
+      "nombre": "motiva la omisión de la serie",
+      "atributos": [
+        "Código de serie prescrita",
+        "Código de motivo"
+      ],
+      "clave": [
+        "Código de motivo"
+      ],
+      "foranea": [
+        "Código de serie prescrita",
+        "Código de motivo"
+      ],
+      "x": 1146,
+      "y": 1866,
+      "conexiones": [
+        {
+          "entidad": "p5-e10",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e4",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p5-r99",
+      "nombre": "prevé",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1170,
+      "y": 1184,
+      "conexiones": [
+        {
+          "entidad": "p5-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e5",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p5-r100",
+      "nombre": "sirve de referencia a",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1460,
+      "y": 1184,
+      "conexiones": [
+        {
+          "entidad": "p5-e3",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p5-e5",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    }
+  ]
+}

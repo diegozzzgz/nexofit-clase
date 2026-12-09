@@ -1,0 +1,695 @@
+{
+  "entidades": [
+    {
+      "id": "p2-e1",
+      "nombre": "ENTRENADOR",
+      "atributos": [
+        "Código de usuario",
+        "Código de entrenador",
+        "Especialidad"
+      ],
+      "clave": [
+        "Código de entrenador"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 388,
+      "y": 627
+    },
+    {
+      "id": "p2-e2",
+      "nombre": "DEPORTISTA",
+      "atributos": [
+        "Código de usuario",
+        "Código de deportista",
+        "Nivel"
+      ],
+      "clave": [
+        "Código de deportista"
+      ],
+      "foranea": [
+        "Código de usuario"
+      ],
+      "x": 1662,
+      "y": 1042
+    },
+    {
+      "id": "p2-e3",
+      "nombre": "INVITACIÓN",
+      "atributos": [
+        "Código de entrenador",
+        "Código de deportista",
+        "Código de invitación",
+        "Enviada por",
+        "Estado",
+        "Fecha y hora de envío",
+        "Fecha y hora de cierre"
+      ],
+      "clave": [
+        "Código de invitación"
+      ],
+      "foranea": [
+        "Código de entrenador",
+        "Código de deportista"
+      ],
+      "x": 1026,
+      "y": 1156
+    },
+    {
+      "id": "p2-e4",
+      "nombre": "VINCULACIÓN ENTRENADOR–DEPORTISTA",
+      "atributos": [
+        "Código de entrenador",
+        "Código de deportista",
+        "Código de invitación",
+        "Código de vinculación",
+        "Fecha y hora de inicio",
+        "Fecha y hora de fin"
+      ],
+      "clave": [
+        "Código de vinculación"
+      ],
+      "foranea": [
+        "Código de entrenador",
+        "Código de deportista",
+        "Código de invitación"
+      ],
+      "x": 1026,
+      "y": 1965
+    },
+    {
+      "id": "p2-e5",
+      "nombre": "USUARIO",
+      "atributos": [
+        "Código de usuario",
+        "Nombre",
+        "Apellidos",
+        "Email",
+        "Teléfono",
+        "Fecha de nacimiento",
+        "Unidad de peso",
+        "Inicio de semana"
+      ],
+      "clave": [
+        "Código de usuario"
+      ],
+      "foranea": [],
+      "x": 934,
+      "y": 119
+    },
+    {
+      "id": "p2-e6",
+      "nombre": "PLANTILLA",
+      "atributos": [
+        "Código de entrenador",
+        "Código de programación",
+        "Código de sesión planificada",
+        "Código de plantilla",
+        "Estado",
+        "Fecha de creación"
+      ],
+      "clave": [
+        "Código de plantilla"
+      ],
+      "foranea": [
+        "Código de entrenador",
+        "Código de programación",
+        "Código de sesión planificada"
+      ],
+      "x": 70,
+      "y": 1274
+    },
+    {
+      "id": "p2-e7",
+      "nombre": "PROGRAMACIÓN",
+      "atributos": [
+        "Código de usuario · creador",
+        "Código de usuario · origen",
+        "Código de programación",
+        "Nombre",
+        "Objetivo",
+        "Fecha de inicio",
+        "Fecha de fin",
+        "Estado"
+      ],
+      "clave": [
+        "Código de programación"
+      ],
+      "foranea": [
+        "Código de usuario · creador",
+        "Código de usuario · origen"
+      ],
+      "x": 2482,
+      "y": 119
+    },
+    {
+      "id": "p2-e8",
+      "nombre": "SESIÓN PLANIFICADA",
+      "atributos": [
+        "Código de microciclo",
+        "Código de usuario · origen",
+        "Código de sesión planificada",
+        "Fecha prevista",
+        "Orden",
+        "Fecha y hora de archivo heredado",
+        "Día en el microciclo"
+      ],
+      "clave": [
+        "Código de sesión planificada"
+      ],
+      "foranea": [
+        "Código de microciclo",
+        "Código de usuario · origen"
+      ],
+      "x": 2482,
+      "y": 407
+    },
+    {
+      "id": "p2-e9",
+      "nombre": "SESIÓN DE ENTRENAMIENTO",
+      "atributos": [
+        "Código de deportista",
+        "Código de versión",
+        "Código de sesión de entrenamiento",
+        "Estado",
+        "Fecha y hora de inicio",
+        "Fecha y hora de finalización",
+        "Fecha y hora de cancelación",
+        "Esfuerzo percibido",
+        "Notas"
+      ],
+      "clave": [
+        "Código de sesión de entrenamiento"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de versión"
+      ],
+      "x": 2482,
+      "y": 696
+    },
+    {
+      "id": "p2-e10",
+      "nombre": "CONSUMO",
+      "atributos": [
+        "Código de deportista",
+        "Código de alimento",
+        "Código de consumo",
+        "Fecha",
+        "Comida",
+        "Cantidad",
+        "Etapa del día de cambio"
+      ],
+      "clave": [
+        "Código de consumo"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de alimento"
+      ],
+      "x": 2482,
+      "y": 983
+    },
+    {
+      "id": "p2-e11",
+      "nombre": "REGISTRO DE PESO CORPORAL",
+      "atributos": [
+        "Código de deportista",
+        "Código de registro de peso",
+        "Fecha y hora",
+        "Peso"
+      ],
+      "clave": [
+        "Código de registro de peso"
+      ],
+      "foranea": [
+        "Código de deportista"
+      ],
+      "x": 2482,
+      "y": 1274
+    },
+    {
+      "id": "p2-e12",
+      "nombre": "OBJETIVO",
+      "atributos": [
+        "Código de deportista",
+        "Código de usuario · autor",
+        "Código de objetivo",
+        "Medida",
+        "Periodo de referencia",
+        "Valor objetivo",
+        "Unidad",
+        "Fecha y hora de inicio de vigencia",
+        "Fecha y hora de fin de vigencia",
+        "Fecha objetivo",
+        "Fecha y hora de cancelación"
+      ],
+      "clave": [
+        "Código de objetivo"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de usuario · autor"
+      ],
+      "x": 2482,
+      "y": 1562
+    },
+    {
+      "id": "p2-e13",
+      "nombre": "REVISIÓN",
+      "atributos": [
+        "Código de deportista",
+        "Código de revisión",
+        "Fecha",
+        "Inicio del periodo revisado",
+        "Fin del periodo revisado",
+        "Media diaria de pasos declarada",
+        "Número de comidas libres",
+        "Comentario general"
+      ],
+      "clave": [
+        "Código de revisión"
+      ],
+      "foranea": [
+        "Código de deportista"
+      ],
+      "x": 2482,
+      "y": 1851
+    },
+    {
+      "id": "p2-e14",
+      "nombre": "REGISTRO DE CAMBIO",
+      "atributos": [
+        "Código de usuario · autor",
+        "Código de cambio",
+        "Fecha y hora",
+        "Acción",
+        "Tipo de elemento",
+        "Código del elemento",
+        "Dato modificado",
+        "Valor anterior",
+        "Valor nuevo"
+      ],
+      "clave": [
+        "Código de cambio"
+      ],
+      "foranea": [
+        "Código de usuario · autor"
+      ],
+      "x": 2482,
+      "y": 2140
+    }
+  ],
+  "correspondencias": [
+    {
+      "id": "p2-r39",
+      "nombre": "ejerce como entrenador",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 696,
+      "y": 376,
+      "conexiones": [
+        {
+          "entidad": "p2-e5",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e1",
+          "cardinalidad": "1",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r40",
+      "nombre": "ejerce como deportista",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1334,
+      "y": 607,
+      "conexiones": [
+        {
+          "entidad": "p2-e5",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r41",
+      "nombre": "dirige",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 742,
+      "y": 1300,
+      "conexiones": [
+        {
+          "entidad": "p2-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r42",
+      "nombre": "tiene",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1379,
+      "y": 1531,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e4",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r43",
+      "nombre": "participa en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 669,
+      "y": 919,
+      "conexiones": [
+        {
+          "entidad": "p2-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r44",
+      "nombre": "participa en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1388,
+      "y": 1150,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e3",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r45",
+      "nombre": "da lugar a",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 1060,
+      "y": 1554,
+      "conexiones": [
+        {
+          "entidad": "p2-e3",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e4",
+          "cardinalidad": "1",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r46",
+      "nombre": "se asigna a",
+      "atributos": [
+        "Código de deportista",
+        "Código de programación"
+      ],
+      "clave": [
+        "Código de programación"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de programación"
+      ],
+      "x": 2071,
+      "y": 480,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e7",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p2-r47",
+      "nombre": "recibe",
+      "atributos": [
+        "Código de deportista",
+        "Código de sesión planificada"
+      ],
+      "clave": [
+        "Código de sesión planificada"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de sesión planificada"
+      ],
+      "x": 2071,
+      "y": 665,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e8",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p2-r48",
+      "nombre": "guarda",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 260,
+      "y": 953,
+      "conexiones": [
+        {
+          "entidad": "p2-e1",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e6",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r49",
+      "nombre": "realiza",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2080,
+      "y": 850,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e9",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r50",
+      "nombre": "registra",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2107,
+      "y": 1035,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e10",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r51",
+      "nombre": "incluye",
+      "atributos": [
+        "Código de vinculación",
+        "Código de consumo"
+      ],
+      "clave": [
+        "Código de consumo"
+      ],
+      "foranea": [
+        "Código de vinculación",
+        "Código de consumo"
+      ],
+      "x": 1788,
+      "y": 1462,
+      "conexiones": [
+        {
+          "entidad": "p2-e4",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e10",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    },
+    {
+      "id": "p2-r52",
+      "nombre": "se pesa en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2134,
+      "y": 1219,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e11",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r53",
+      "nombre": "persigue",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2143,
+      "y": 1404,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e12",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r54",
+      "nombre": "es revisado en",
+      "atributos": [],
+      "clave": [],
+      "foranea": [],
+      "x": 2143,
+      "y": 1589,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e13",
+          "cardinalidad": "N",
+          "obligatoria": true
+        }
+      ]
+    },
+    {
+      "id": "p2-r55",
+      "nombre": "afecta a",
+      "atributos": [
+        "Código de deportista",
+        "Código de cambio"
+      ],
+      "clave": [
+        "Código de cambio"
+      ],
+      "foranea": [
+        "Código de deportista",
+        "Código de cambio"
+      ],
+      "x": 2125,
+      "y": 1774,
+      "conexiones": [
+        {
+          "entidad": "p2-e2",
+          "cardinalidad": "1",
+          "obligatoria": false
+        },
+        {
+          "entidad": "p2-e14",
+          "cardinalidad": "N",
+          "obligatoria": false
+        }
+      ]
+    }
+  ]
+}
